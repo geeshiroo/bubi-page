@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>A Raven Has Arrived</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23000' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='34' r='8'/%3E%3Cpath d='M32 26L22 14l-3 5 5 1-5 5 7-2 6 5M32 26L42 14l3 5-5 1 5 5-7-2-6 5M32 28l-1-14 5 3-2 5 5 3-7 1-1 2-1-2-7-1 5-3-2-5 5-3zM24 39l-8 8M40 39l8 8M28 42l-3 10M36 42l3 10M32 42v12M24 48c4 3 12 3 16 0'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#17130f;
+    --ink-soft:#241d17;
+    --parchment:#ecdfbd;
+    --parchment-dark:#d8c48f;
+    --parchment-shadow:#a98f5c;
+    --wax:#6e1220;
+    --wax-light:#9a2532;
+    --gold:#b6862c;
+    --gold-bright:#d8ab4d;
+    --ember:#e2793a;
+    --mist:rgba(236,223,189,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Crimson Text', serif;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,h2,.display{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- NIGHT SKY ---------- */
+  .night-sky{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse at 50% -10%, #2b2118 0%, #17130f 55%, #0d0b09 100%);
+    overflow:hidden;
+  }
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:var(--parchment);
+    border-radius:50%;
+    opacity:0.5;
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.15;}
+    50%{opacity:0.8;}
+  }
+
+  .content{position:relative; z-index:1;}
+
+  /* ---------- CROSSED SWORDS / CREST HEADER ---------- */
+  .crest-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top:clamp(18px, 5vw, 36px);
+    gap:clamp(6px, 4vw, 40px);
+  }
+  .banner{
+    width:clamp(46px, 9vw, 78px);
+    height:clamp(90px, 16vw, 150px);
+    background:linear-gradient(180deg, var(--wax-light) 0%, var(--wax) 70%);
+    clip-path:polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+    box-shadow:0 8px 20px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(182,134,44,0.35);
+    position:relative;
+    transform-origin:top center;
+    animation:sway 6s ease-in-out infinite;
+  }
+  .banner.right{animation-delay:0.6s;}
+  .banner::before{
+    content:"";
+    position:absolute;
+    inset:10% 12%;
+    border:1px solid var(--gold);
+    opacity:0.5;
+  }
+  .banner .mark{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-bright);
+    font-family:'Cinzel Decorative', serif;
+    font-size:clamp(20px, 4vw, 30px);
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-3deg);}
+    50%{transform:rotate(3deg);}
+  }
+  .crossed-swords{
+    width:clamp(34px, 6vw, 54px);
+    align-self:center;
+    opacity:0.9;
+  }
+
+  /* ---------- RAVEN ---------- */
+  .raven{
+    position:absolute;
+    width:70px;
+    top:8%;
+    left:-10%;
+    opacity:0.85;
+    animation:fly 18s linear infinite;
+    z-index:2;
+  }
+  @keyframes fly{
+    0%{ left:-10%; top:10%; transform:scale(1) scaleX(1);}
+    48%{ left:60%; top:6%; }
+    50%{ left:65%; top:6%; transform:scale(1) scaleX(1);}
+    50.01%{ transform:scale(1) scaleX(1);}
+    100%{ left:-10%; top:10%; }
+  }
+  .wing{transform-origin: 50px 20px; fill:#0c0a08;}
+  .wing-left{animation:flap 0.7s ease-in-out infinite alternate;}
+  .wing-right{animation:flap 0.7s ease-in-out infinite alternate-reverse;}
+  @keyframes flap{
+    0%{transform:scaleY(1) rotate(0deg);}
+    100%{transform:scaleY(0.45) rotate(-8deg);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px 20px 60px;
+    position:relative;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    font-family:'Cinzel', serif;
+    font-size:clamp(11px, 2.4vw, 13px);
+    letter-spacing:0.35em;
+    color:var(--gold-bright);
+    margin-bottom:18px;
+    opacity:0.85;
+  }
+  .hero h1{
+    font-size:clamp(34px, 8vw, 68px);
+    margin:0 0 14px;
+    color:var(--parchment);
+    text-shadow:0 2px 30px rgba(226,121,58,0.25);
+  }
+  .hero .subtitle{
+    font-style:italic;
+    font-size:clamp(15px, 3vw, 19px);
+    color:var(--parchment-dark);
+    max-width:32ch;
+    margin:0 0 46px;
+  }
+
+  /* ---------- WAX SEAL BUTTON ---------- */
+  .seal-wrap{
+    position:relative;
+    width:clamp(120px, 30vw, 168px);
+    height:clamp(120px, 30vw, 168px);
+  }
+  .seal-btn{
+    all:unset;
+    cursor:pointer;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 35% 30%, var(--wax-light) 0%, var(--wax) 55%, #430912 100%);
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.55),
+      inset 0 0 0 3px rgba(182,134,44,0.4),
+      inset 0 -6px 14px rgba(0,0,0,0.45);
+    transition:transform 0.4s ease, opacity 0.5s ease, filter 0.4s ease;
+    position:relative;
+  }
+  .seal-btn:active{transform:scale(0.96);}
+  .seal-btn svg.emblem{width:56%; height:56%; fill:var(--gold-bright); opacity:0.92;}
+  .seal-btn:focus-visible{outline:2px solid var(--gold-bright); outline-offset:6px;}
+
+  .crack{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .crack path{
+    fill:none;
+    stroke:#0c0a08;
+    stroke-width:2.5;
+    stroke-dasharray:220;
+    stroke-dashoffset:220;
+    opacity:0;
+  }
+  .seal-wrap.broken .crack path{
+    animation:draw-crack 0.5s ease-out forwards;
+  }
+  @keyframes draw-crack{
+    0%{opacity:1; stroke-dashoffset:220;}
+    100%{opacity:1; stroke-dashoffset:0;}
+  }
+  .seal-wrap.broken .seal-btn{
+    animation:crumble 0.6s ease-in 0.45s forwards;
+  }
+  @keyframes crumble{
+    0%{transform:scale(1) rotate(0deg); opacity:1;}
+    100%{transform:scale(0.4) rotate(12deg); opacity:0;}
+  }
+
+  .hint{
+    margin-top:22px;
+    font-family:'Cinzel', serif;
+    font-size:clamp(11px, 2.2vw, 13px);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--parchment-dark);
+    opacity:0.75;
+    transition:opacity 0.5s ease;
+  }
+  .seal-wrap.broken ~ .hint,
+  .hero.opened .hint{opacity:0;}
+
+  .scroll-cue{
+    margin-top:60px;
+    width:1px;
+    height:46px;
+    background:linear-gradient(var(--gold), transparent);
+    opacity:0.5;
+  }
+
+  /* ---------- LETTER / SCROLL SECTION ---------- */
+  .letter-section{
+    display:flex;
+    justify-content:center;
+    padding:10px 16px 100px;
+  }
+  .scroll-outer{
+    width:min(680px, 92vw);
+    transform:scaleY(0.04);
+    transform-origin:top center;
+    opacity:0;
+    transition:transform 0.9s cubic-bezier(.2,.8,.2,1), opacity 0.5s ease;
+  }
+  .scroll-outer.open{
+    transform:scaleY(1);
+    opacity:1;
+  }
+  .dowel{
+    height:16px;
+    border-radius:10px;
+    background:linear-gradient(180deg, #6b4a24, #3d2a14 60%, #23160b);
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+    position:relative;
+  }
+  .dowel::before, .dowel::after{
+    content:"";
+    position:absolute;
+    top:50%; transform:translateY(-50%);
+    width:14px; height:32px;
+    border-radius:8px;
+    background:linear-gradient(180deg, #6b4a24, #3d2a14 60%, #23160b);
+    box-shadow:0 3px 8px rgba(0,0,0,0.5);
+  }
+  .dowel::before{left:-10px;}
+  .dowel::after{right:-10px;}
+
+  .parchment{
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(0,0,0,0.08), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(0,0,0,0.1), transparent 60%),
+      var(--parchment);
+    background-blend-mode:multiply;
+    color:#3a2c18;
+    padding:clamp(28px, 6vw, 56px) clamp(22px, 7vw, 60px);
+    box-shadow:inset 0 0 40px rgba(120,90,40,0.35), 0 20px 40px rgba(0,0,0,0.45);
+    position:relative;
+    font-size:clamp(16px, 2.4vw, 19px);
+    line-height:1.75;
+  }
+  .parchment::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid rgba(105,70,25,0.35);
+    pointer-events:none;
+  }
+  .parchment p{margin:0 0 20px;}
+  .parchment p:first-of-type::first-letter{
+    font-family:'Cinzel Decorative', serif;
+    font-size:3.4em;
+    float:left;
+    line-height:0.8;
+    padding:0.05em 0.08em 0 0;
+    color:var(--wax);
+  }
+  .sign-off{
+    font-family:'Cinzel', serif;
+    font-style:normal;
+    text-align:right;
+    color:var(--wax);
+    margin-top:30px !important;
+    font-size:0.95em;
+    letter-spacing:0.03em;
+  }
+  .little-seal{
+    display:inline-block;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--wax-light), var(--wax) 70%);
+    vertical-align:middle;
+    margin-left:8px;
+    box-shadow:inset 0 0 0 2px rgba(182,134,44,0.5);
+  }
+
+  /* ---------- VOW / SIGIL SECTION ---------- */
+  .vow-section{
+    padding:20px 20px 90px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .vow-section.visible{opacity:1; transform:translateY(0);}
+
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto 50px;
+    max-width:420px;
+  }
+  .divider .line{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .divider svg{width:30px; opacity:0.85;}
+
+  .sigil-pair{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(20px, 5vw, 60px);
+    margin-bottom:34px;
+  }
+  .sigil{
+    width:clamp(150px, 40vw, 200px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, #2a231a, #17130f 75%);
+    box-shadow:0 0 0 3px var(--gold), 0 0 0 6px rgba(182,134,44,0.25), 0 14px 30px rgba(0,0,0,0.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px;
+    cursor:pointer;
+    transition:transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .sigil:hover, .sigil:focus-visible, .sigil.tapped{
+    transform:translateY(-6px) scale(1.03);
+    box-shadow:0 0 0 3px var(--gold-bright), 0 0 0 8px rgba(216,171,77,0.3), 0 20px 36px rgba(0,0,0,0.55);
+  }
+  .sigil svg{width:46%; fill:var(--gold-bright);}
+  .sigil .house-name{
+    font-family:'Cinzel', serif;
+    font-size:clamp(13px, 2.6vw, 16px);
+    letter-spacing:0.06em;
+  }
+  .sigil .motto{
+    font-style:italic;
+    font-size:clamp(11px, 2.2vw, 13px);
+    color:var(--parchment-dark);
+    max-width:18ch;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity 0.4s ease, max-height 0.4s ease;
+  }
+  .sigil:hover .motto, .sigil:focus-visible .motto, .sigil.tapped .motto{
+    opacity:1;
+    max-height:60px;
+  }
+
+  .joint-motto{
+    font-family:'Cinzel Decorative', serif;
+    font-size:clamp(18px, 3.6vw, 24px);
+    color:var(--gold-bright);
+    margin:10px 0 0;
+  }
+  .joint-sub{
+    font-size:clamp(13px, 2.4vw, 15px);
+    color:var(--parchment-dark);
+    font-style:italic;
+    margin-top:10px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:40px 20px 70px;
+    color:var(--parchment-dark);
+    font-family:'Cinzel', serif;
+    font-size:clamp(11px, 2.2vw, 13px);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation:none !important;
+      transition:none !important;
+    }
+    .scroll-outer{opacity:1; transform:scaleY(1);}
+    .vow-section{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="night-sky" id="sky"></div>
+
+<div class="content">
+
+  <div class="crest-header">
+    <div class="banner left"><span class="mark">&#128009;</span></div>
+    <svg class="crossed-swords" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#b6862c" stroke-width="4" stroke-linecap="round">
+        <line x1="8" y1="8" x2="52" y2="52"/>
+        <line x1="52" y1="8" x2="8" y2="52"/>
+      </g>
+      <circle cx="30" cy="30" r="4.5" fill="#d8ab4d"/>
+    </svg>
+    <div class="banner right"><span class="mark">&#128009;</span></div>
+  </div>
+
+  <svg class="raven" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="50" cy="20" rx="9" ry="5" fill="#0c0a08"/>
+    <path d="M58 18 L70 16 L59 21 Z" fill="#0c0a08"/>
+    <path class="wing wing-left" d="M50 20 C32 4, 10 4, 0 17 C20 13, 36 17, 50 22 Z"/>
+    <path class="wing wing-right" d="M50 20 C68 4, 90 4, 100 17 C80 13, 64 17, 50 22 Z"/>
+  </svg>
+
+  <section class="hero" id="hero">
+    <p class="eyebrow">A Message, Sent By a Raven</p>
+    <h1>For My Queen</h1>
+    <p class="subtitle">Across seven kingdoms and every winter between them, this letter found its way to you.</p>
+
+    <div class="seal-wrap" id="sealWrap">
+      <button class="seal-btn" id="sealBtn" aria-label="Break the wax seal to read the letter">
+        <svg class="emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10 C58 28 72 34 78 46 C84 58 78 74 62 80 C68 68 64 56 50 50 C36 56 32 68 38 80 C22 74 16 58 22 46 C28 34 42 28 50 10 Z"/>
+        </svg>
+      </button>
+      <svg class="crack" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+        <path d="M84 20 L92 55 L70 70 L98 90 L80 120 L96 148"/>
+        <path d="M84 20 L60 48 L78 68 L40 84 L58 110"/>
+      </svg>
+    </div>
+
+    <p class="hint" id="hint">Tap the seal to break it</p>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <section class="letter-section">
+    <div class="scroll-outer" id="scrollOuter">
+      <div class="dowel"></div>
+      <div class="parchment">
+        <p>My love,</p>
+        <p>A raven flew a long way to bring you these words, beyond the Wall and farther still, because some things are too precious to trust to a tired rider and a restless horse. Ink remembers. Words carried by the wind do not.</p>
+        <p>I have seen kingdoms rise, and I have seen them burn. I have watched fire become ash, and ash vanish beneath the snow. Men chase crowns, glory, and songs that will outlive them. Yet none of it has ever seemed half so wondrous as the quiet miracle of you choosing me, and me choosing you, all because of one small, ordinary "Hi."</p>
+        <p>The singers fill their halls with tales of kings, queens, dragons, and bloody wars fought for iron chairs. Let them. If they must sing of us, let it be a quieter song. Not of conquest, but of two souls who found each other in a world that so often forgets to be kind.</p>
+        <p>You are not my queen because any lord placed a crown upon you. You are my queen because my heart bent the knee long before my head ever could. I would cross frozen rivers, ride through bitter winters, and walk beneath the shadow of dragons if it meant finding you waiting at journey's end.</p>
+        <p>The winters will come. They always do. There will be debts to pay, storms to weather, and nights so long they seem without end. But I have no fear of them while I have you. Oaths can be broken. Kingdoms can fall. Even castles turn to ruin.</p>
+        <p>Choice endures.</p>
+        <p>And so I choose you. Today. Tomorrow. Every day the gods are willing to grant me.</p>
+        <p>Always yours.</p>
+        <p class="sign-off">Yours, now and always<span class="little-seal"></span><br>— Gee</p>
+      </div>
+      <div class="dowel"></div>
+    </div>
+  </section>
+
+  <section class="vow-section" id="vowSection">
+    <div class="divider">
+      <span class="line"></span>
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 2 C24 12 32 15 35 20 C32 25 24 28 20 38 C16 28 8 25 5 20 C8 15 16 12 20 2 Z" fill="#b6862c"/></svg>
+      <span class="line"></span>
+    </div>
+
+    <div class="sigil-pair">
+      <div class="sigil" tabindex="0">
+        <svg viewBox="0 0 100 100"><path d="M50 10 L58 40 L88 40 L64 58 L72 88 L50 70 L28 88 L36 58 L12 40 L42 40 Z"/></svg>
+        <span class="house-name">House [Your Name]</span>
+        <span class="motto">"The Fire That Does Not Die"</span>
+      </div>
+
+      <svg class="crossed-swords" style="width:34px; opacity:0.6;" viewBox="0 0 60 60">
+        <g stroke="#b6862c" stroke-width="4" stroke-linecap="round">
+          <line x1="8" y1="8" x2="52" y2="52"/>
+          <line x1="52" y1="8" x2="8" y2="52"/>
+        </g>
+      </svg>
+
+      <div class="sigil" tabindex="0">
+        <svg viewBox="0 0 100 100"><path d="M50 12 C70 12 84 30 84 50 C84 70 70 88 50 88 C30 88 16 70 16 50 C16 30 30 12 50 12 Z M50 28 C60 40 60 60 50 72 C40 60 40 40 50 28 Z"/></svg>
+        <span class="house-name">House [Her Name]</span>
+        <span class="motto">"Winter Cannot Touch Us"</span>
+      </div>
+    </div>
+
+    <p class="joint-motto">Two Houses, One Vow</p>
+    <p class="joint-sub">Together, we are the only kingdom that ever mattered.</p>
+  </section>
+
+  <footer>
+    Written in fire &middot; Preserved by ice
+  </footer>
+
+</div>
+
+<script>
+  // Stars
+  (function(){
+    const sky = document.getElementById('sky');
+    const count = window.innerWidth < 600 ? 60 : 110;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('div');
+      s.className='star';
+      s.style.left = Math.random()*100+'%';
+      s.style.top = Math.random()*70+'%';
+      s.style.animationDelay = (Math.random()*4)+'s';
+      s.style.width = s.style.height = (Math.random()*1.5+1)+'px';
+      sky.appendChild(s);
+    }
+  })();
+
+  // Seal break -> scroll unroll
+  const sealWrap = document.getElementById('sealWrap');
+  const sealBtn = document.getElementById('sealBtn');
+  const scrollOuter = document.getElementById('scrollOuter');
+  const hero = document.getElementById('hero');
+
+  sealBtn.addEventListener('click', () => {
+    if(sealWrap.classList.contains('broken')) return;
+    sealWrap.classList.add('broken');
+    hero.classList.add('opened');
+    setTimeout(() => {
+      scrollOuter.classList.add('open');
+      scrollOuter.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 550);
+  });
+
+  // Reveal vow section on scroll
+  const vow = document.getElementById('vowSection');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.2});
+  io.observe(vow);
+
+  // Tap-to-reveal motto on touch devices
+  document.querySelectorAll('.sigil').forEach(s => {
+    s.addEventListener('click', () => s.classList.toggle('tapped'));
+  });
+</script>
+
+</body>
+</html>
